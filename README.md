@@ -21,9 +21,44 @@ File name	Purpose
 logic_gates.v	Logic-gate RTL
 logic_gates_tb.v	All input combinations and VCD generation
  # Verilog  Program
+   input  wire a,
+   input  wire b,
+    output wire y_and,module basic_gates (
+    output wire y_or,
+    output wire y_not
+);
+    assign y_and = a & b;   // AND gate
+    assign y_or  = a | b;   // OR gate
+    assign y_not = ~a;      // NOT gate (inverter)
 
+endmodule
 # **Test Bench Program**
+module tb2;
+    reg a, b;
+    wire y_and, y_or, y_not;
+    // Instantiate the design under test (DUT)
+    basic_gates uut (
+        .a(a),
+        .b(b),
+        .y_and(y_and),
+        .y_or(y_or),
+        .y_not(y_not)
+    );
+    initial begin
+        // ---- VCD dump setup ----
+        $dumpfile("basic_gates.vcd");   // name of the VCD file to be generated
+        $dumpvars(0, tb2);               // dump all signals in this testbench hierarchy
+        // ---- Apply all 4 input combinations ----
+        $monitor("Time=%0t a=%b b=%b | AND=%b OR=%b NOT(a)=%b", $time, a, b, y_and, y_or, y_not);
+        a = 0; b = 0; #10;
+        a = 0; b = 1; #10;
+        a = 1; b = 0; #10;
+        a = 1; b = 1; #10;
+        #10 $finish;
+#10;
+    end
 
+endmodule
 
 
 
@@ -79,6 +114,7 @@ The design was compiled and simulated using Synopsys VCS, and the functionality 
 Output
 # OUTPUT
 
+<img width="1600" height="900" alt="WhatsApp Image 2026-11-30 at 6 29 26 PM" src="https://github.com/user-attachments/assets/1bbd7469-cb01-4230-8d8f-33a63c19e062" />
 
  
 # Viva-Voce Questions
